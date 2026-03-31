@@ -6,7 +6,10 @@ function saveData() {
 
 function addStudent() {
   let name = document.getElementById("studentName").value;
-  if (name === "") return;
+  if (name === "") {
+    alert("Please enter a Name");
+    return;
+  }
 
   students.push({ name: name, present: false });
   saveData();
