@@ -1,23 +1,53 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>AttendEase</title>
+  <title>AttendEase Pro+</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-  <h1>AttendEase</h1>
-  <p class="subtitle">Smart Student Attendance Tracker</p>
+<div id="loginPage" class="center">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Enter Username">
+  <button onclick="login()">Enter</button>
+</div>
 
-  <div class="input-section">
-    <input type="text" id="studentName" placeholder="Enter student name">
-    <button onclick="addStudent()">Add Student</button>
+<div id="app" style="display:none;">
+  <div class="container">
+
+    <h1>AttendEase Pro+</h1>
+
+    <div class="stats">
+      <div class="card">
+        <h3>Total</h3>
+        <p id="total">0</p>
+      </div>
+      <div class="card">
+        <h3>Present</h3>
+        <p id="presentCount">0</p>
+      </div>
+      <div class="card">
+        <h3>%</h3>
+        <p id="percentage">0%</p>
+      </div>
+    </div>
+
+    <input type="date" id="date">
+
+    <div class="input-section">
+      <input type="text" id="studentName" placeholder="Student name">
+      <button onclick="addStudent()">Add</button>
+    </div>
+
+    <ul id="studentList"></ul>
+
+    <canvas id="chart"></canvas>
+
   </div>
-
-  <ul id="studentList"></ul>
 </div>
 
 <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </body>
 </html>
