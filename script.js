@@ -7,11 +7,12 @@ function saveData() {
 function addStudent() {
   let name = document.getElementById("studentName").value;
   if (name === "") {
-    alert("Please enter a Name");
+    alert("Enter a name");
     return;
   }
 
   students.push({ name: name, present: false });
+  document.getElementById("studentName").value = "";
   saveData();
   displayStudents();
 }
@@ -36,9 +37,16 @@ function displayStudents() {
     let li = document.createElement("li");
 
     li.innerHTML = `
-      ${student.name} - ${student.present ? "Present" : "Absent"}
-      <button onclick="toggleAttendance(${index})">Toggle</button>
-      <button onclick="deleteStudent(${index})">Delete</button>
+      <span>${student.name}</span>
+      <div>
+        <span class="status ${student.present ? "present" : "absent"}">
+          ${student.present ? "Present" : "Absent"}
+        </span>
+        <div class="actions">
+          <button onclick="toggleAttendance(${index})">Toggle</button>
+          <button onclick="deleteStudent(${index})">Delete</button>
+        </div>
+      </div>
     `;
 
     list.appendChild(li);

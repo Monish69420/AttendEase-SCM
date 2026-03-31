@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Attendance Tracker</title>
+  <title>AttendEase</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>AttendEase - Student Attendance Tracker</h1>
-<p>Track daily attendance easily</p>
+<div class="container">
+  <h1>AttendEase</h1>
+  <p class="subtitle">Smart Student Attendance Tracker</p>
 
-<input type="text" id="studentName" placeholder="Enter student name">
-<button onclick="addStudent()">Add</button>
+  <div class="input-section">
+    <input type="text" id="studentName" placeholder="Enter student name">
+    <button onclick="addStudent()">Add Student</button>
+  </div>
 
-<ul id="studentList"></ul>
+  <ul id="studentList"></ul>
+</div>
 
 <script src="script.js"></script>
 </body>
